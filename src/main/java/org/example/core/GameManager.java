@@ -1,5 +1,6 @@
 package org.example.core;
 
+import org.example.cash.CashManager;
 import org.example.entities.Player;
 import org.example.entities.PlayerVehicle;
 
@@ -12,17 +13,22 @@ import org.example.entities.PlayerVehicle;
 //TODO: Refactor this class into multiple classes!
 public class GameManager {
     // Singleton Pattern - this part is actually good...
-    private static GameManager instance = new GameManager();
-    private int cash;
+    //fråga Helena?? Eller figure out (instance??)
+    private static final GameManager instance = new GameManager();
+    public CashManager cashManager = new CashManager();
+    private final GameState gamestate = new GameState();
+    private final SceneManager sceneManager = new SceneManager();
 
     private GameManager() {
         // private constructor for singleton
     }
 
+    //fråga Helena?? Eller figure out.
     public static GameManager getInstance() {
         return instance;
     }
 
+    /* Are in CashManager class, this class contains CashManager instance.
     public int getCash() {
         return cash;
     }
@@ -30,6 +36,7 @@ public class GameManager {
     public void addCash(int amount) {
         cash += amount;
     }
+     */
 
     public void newGame() {
         System.out.println("🎮 NEW GAME STARTED 🎮");
@@ -40,8 +47,11 @@ public class GameManager {
         player.setTag("Player");
 
         // creating and managing scene
-        Scene scene = new Scene();
-        scene.start(player);
+        //Scene scene = new Scene();
+        //scene.start(player);
+        sceneManager.startNewGame(player);
+        gamestate.setPlayer(player);
+        gamestate.setGameRunning(true);
 
         // managing game loop
         int turnCount = 0;
@@ -52,7 +62,8 @@ public class GameManager {
             System.out.println("\n=== TURN " + turnCount + "/" + MAX_TURNS + " ===");
 
             // 4. executing scene logic
-            scene.execute();
+            
+            sceneManager.getCurrentScene().execute();
 
             // making player drive
             player.drive();
@@ -60,18 +71,20 @@ public class GameManager {
             // managing game state display
             System.out.printf("📊 Health=%d, Cash=%d, PowerUp=%s%n",
                     player.getPlayerHealth().getHealthUnits(),
-                    cash,
+                    cashManager.getCash(),
                     player.getPowerUp().toString());
 
             try { Thread.sleep(800); } catch (InterruptedException e) {}
         }
 
         // handling game end
+        gamestate.setGameRunning(false);
+        sceneManager.cleanup();
         endGame();
     }
 
     public void endGame() {
         System.out.println("\n💀 GAME OVER 💀");
-        System.out.printf("Total cash accumulated: %d%n", cash);
+        System.out.printf("Total cash accumulated: %d%n", cashManager.getCash());
     }
 }

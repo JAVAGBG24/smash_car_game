@@ -7,5 +7,11 @@ public class PowerUpFactory {
      */
 
     // TODO: implement DESIGN PATTERN: Factory Method Pattern It centralizes the object creation logic.
-
+public static PowerUp createPowerUp(int key) {
+    return switch (key) {
+        case 0 -> new HealthKit();
+        case 1 -> new Armor();
+        default -> null;
+    };
+}
 }

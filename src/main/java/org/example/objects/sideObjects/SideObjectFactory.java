@@ -1,5 +1,7 @@
 package org.example.objects.sideObjects;
 
+import org.example.utils.Callback;
+
 public class SideObjectFactory {
     /**
      * TODO:
@@ -32,4 +34,28 @@ public class SideObjectFactory {
      * This prevents crashes and errors
      */
 
+    private static final SideObjectFactory instance = new SideObjectFactory();
+    private final java.util.Map<Integer, Callback> registry = new java.util.HashMap<>();
+    private SideObjectFactory() {
+    
+    }
+    
+    public static SideObjectFactory getInstance() {
+        return instance;
+    }
+    
+    
+    
+    public void registerCallback(int key, Callback callback) {
+        if (callback != null) {
+            registry.put(key, callback);
+        }
+    }
+    
+    public SideObject createSideObject(int key) {
+        return registry.get(key).create();
+        
+    }
+    
 }
+

@@ -1,5 +1,7 @@
 package org.example.core;
 
+import org.example.entities.Player;
+
 /**
  * Purpose:
  * Should manage the creation, retrieval, and cleanup of Scene objects.
@@ -19,4 +21,20 @@ package org.example.core;
 
 //TODO: Impleement methods and design principle
 public class SceneManager {
+
+    Scene currentScene = new Scene();
+
+
+
+    public void startNewGame(Player player) {
+        currentScene.execute();
+    }
+
+    public void getCurrentScene(){
+        System.out.println(currentScene);
+    }
+
+    public void cleanup() {
+        currentScene.cleanup();
+    }
 }

@@ -10,4 +10,12 @@ public class PlayerHealth {
     // TODO: implement DESIGN PRINCIPLE: Single Responsibility Principle
 
 
+
+    public PlayerHealth() {
+
+
+    }
+
+    
+
 }

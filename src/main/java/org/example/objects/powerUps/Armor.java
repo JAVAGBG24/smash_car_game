@@ -23,7 +23,7 @@ public class Armor extends PowerUp{
         player.getPlayerHealth().setHealthUnits(newHealth);
 
         // add cash through the proper economy system
-        GameManager.getInstance().getCash().addCash(cash);
+        GameManager.getInstance().cashManager.addCash(cash);
 
         // decrement countdown and remove powerup if expired
         if (--countdown == 0) {

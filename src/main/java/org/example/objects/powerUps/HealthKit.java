@@ -12,7 +12,6 @@ public class HealthKit extends PowerUp{
      */
     @Override
     public void applyPowerup(Player player, int damage, int cash) {
-
     }
 
     @Override

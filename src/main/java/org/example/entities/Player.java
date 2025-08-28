@@ -16,4 +16,45 @@ package org.example.entities;
 
 public class Player extends GameObject{
 
+    public Player(int playerHealth, PlayerVehicle playerVehicle) {
+        this.playerHealth = playerHealth;
+        this.playerVehicle = playerVehicle;
+    }
+
+    private int playerHealth;
+    private PlayerVehicle playerVehicle;
+
+    private Player player = new Player(life, playerVehicle);
+
+    public int getPlayerHealth() {
+        return PlayerHealth;
+    }
+
+    public void setPlayerHealth(int playerHealth) {
+        this.playerHealth = playerHealth;
+    }
+
+    public PlayerVehicle getPlayerVehicle() {
+        return playerVehicle;
+    }
+
+    public void setPlayerVehicle(PlayerVehicle playerVehicle) {
+        this.playerVehicle = playerVehicle;
+    }
+
+    public Player getPlayer() {
+        return player;
+    }
+
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
+
+    public void applyDamage(int damage, int cash){
+        pl
+    }
+
+    public void steering(){
+
+    }
 }

@@ -2,6 +2,9 @@ package org.example.core;
 
 import org.example.entities.Player;
 import org.example.entities.PlayerVehicle;
+import org.example.cash.CashManager;
+import org.example.core.NewGame;
+import org.example.core.EndGame;
 
 /**
  * BAD EXAMPLE - God Object Anti-Pattern!
@@ -13,7 +16,9 @@ import org.example.entities.PlayerVehicle;
 public class GameManager {
     // Singleton Pattern - this part is actually good...
     private static GameManager instance = new GameManager();
-    private int cash;
+    private CashManager cashManager = new CashManager();
+    private NewGame newGame = new NewGame();
+    private EndGame endGame = new EndGame();
 
     private GameManager() {
         // private constructor for singleton
@@ -23,25 +28,11 @@ public class GameManager {
         return instance;
     }
 
-    public int getCash() {
-        return cash;
-    }
-
-    public void addCash(int amount) {
-        cash += amount;
-    }
-
     public void newGame() {
+        Player player = newGame.player;
+
+
         System.out.println("🎮 NEW GAME STARTED 🎮");
-
-        // creating player and vehicle
-        PlayerVehicle vehicle = new PlayerVehicle("Sedan", 5, 70, 4);
-        Player player = new Player(100, vehicle);
-        player.setTag("Player");
-
-        // creating and managing scene
-        Scene scene = new Scene();
-        scene.start(player);
 
         // managing game loop
         int turnCount = 0;
@@ -60,18 +51,13 @@ public class GameManager {
             // managing game state display
             System.out.printf("📊 Health=%d, Cash=%d, PowerUp=%s%n",
                     player.getPlayerHealth().getHealthUnits(),
-                    cash,
+                    cashManager.getCash(),
                     player.getPowerUp().toString());
 
             try { Thread.sleep(800); } catch (InterruptedException e) {}
         }
 
         // handling game end
-        endGame();
-    }
-
-    public void endGame() {
-        System.out.println("\n💀 GAME OVER 💀");
-        System.out.printf("Total cash accumulated: %d%n", cash);
+        endGame.gameOver();
     }
 }
